@@ -1,8 +1,16 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { auditPortfolio, buildBacklog, buildCapturePlan, categories, createSignalFromEvidence, generatePack } from "../src/index.js";
 import { selectEvidenceRow } from "../src/core/signal.js";
 
 async function run() {
+  const packageJson = JSON.parse(fs.readFileSync("package.json", "utf8")) as {
+    scripts?: Record<string, string>;
+  };
+  const readme = fs.readFileSync("README.md", "utf8");
+  assert.ok(packageJson.scripts?.["capture-plan"]);
+  assert.ok(readme.includes("npm run capture-plan"));
+
   const audit = auditPortfolio(categories);
   assert.equal(audit.summary.totalCategories, 6);
   assert.ok(audit.summary.clientReadyCategories >= 6);
