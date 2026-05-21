@@ -34,6 +34,9 @@ npm run report -- --fixture examples/signals/mailerlite-free-tier.json --provide
 
 No hosted API key is required. Commands write local state to `.switchsignal/workspace.json`, which is ignored by git.
 
+Want to inspect the output before installing? Read the sample client memo at
+[`examples/outputs/mailerlite-client-memo.md`](examples/outputs/mailerlite-client-memo.md).
+
 ## Optional LLM Providers
 
 Deterministic generation is the default so the kit works offline after install. To use an external or local LLM, copy `.env.example` to `.env` and set one provider:
@@ -98,6 +101,8 @@ Every generated signal or pack should preserve:
 If a source is only current-state or third-party reported, the kit labels it as such and blocks unsupported dated-change claims.
 
 `npm run report` prints the client memo format used for local adoption checks. It is designed to be pasted into a client note after source archiving, not treated as a generic AI summary.
+
+The checked-in sample at [`examples/outputs/mailerlite-client-memo.md`](examples/outputs/mailerlite-client-memo.md) shows the proof table, client delivery decision, quality score, and execution checklist in the format an agency can review before running the CLI.
 
 ## Commercial Boundary
 
