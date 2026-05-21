@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added proof tables, client delivery decisions, execution checklists, and quality scoring to OSS campaign packs.
+- Added normalization so OpenRouter, Ollama, and OpenAI-compatible outputs fall back to deterministic client-delivery fields when models omit required sections.
+- Expanded tests and docs for the client-ready campaign pack contract.
+
 ## 0.1.0 - 2026-05-21
 
 - Initial public local-first OSS kit.

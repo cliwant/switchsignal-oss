@@ -21,6 +21,8 @@ npm run pack -- --fixture examples/signals/mailerlite-free-tier.json --provider 
 
 The prompt tells the model to use only supplied evidence and return JSON. If generation fails, the CLI falls back to deterministic output.
 
+LLM output is normalized against the deterministic contract. If a provider omits proof rows, client decision fields, execution checklist items, quality scoring, cannot-claim guardrails, or outcome feedback path, the kit fills those fields from the local deterministic builder before returning the pack.
+
 ## Ollama
 
 ```bash
@@ -42,3 +44,15 @@ npm run pack -- --fixture examples/signals/mailerlite-free-tier.json --provider 
 ```
 
 Do not commit `.env` files or real provider keys.
+
+## Required Output Shape
+
+Every provider-generated campaign pack must preserve:
+
+- client memo sections for Evidence, Source boundary, Before/after, Affected segment, Business impact, Proof table, Client delivery decision, Delivery quality score, Execution checklist, Outcome feedback path, and Cannot claim
+- `proofTable[]` rows with `claim`, `evidence`, `boundary`, and `verificationStep`
+- `clientDecision` with `recommendedDecision`, `reasonToActNow`, `reasonToWait`, `owner`, and `dueWindow`
+- `executionChecklist[]`
+- `qualityScore` with six 1-5 dimensions, average, and verdict
+
+This makes local OpenRouter, Ollama, LM Studio, and deterministic runs comparable for OSS adoption demos.
