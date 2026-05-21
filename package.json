@@ -1,0 +1,52 @@
+{
+  "name": "@cliwant/switchsignal-oss",
+  "version": "0.1.0",
+  "description": "Local-first open-source SwitchSignal core for evidence-bound migration moment analysis.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "switchsignal": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "type-check": "tsc --noEmit",
+    "demo": "tsx src/cli/index.ts demo",
+    "audit": "tsx src/cli/index.ts audit",
+    "analyze": "tsx src/cli/index.ts analyze",
+    "pack": "tsx src/cli/index.ts pack",
+    "report": "tsx src/cli/index.ts report",
+    "test": "tsx tests/core.test.ts",
+    "smoke": "npm run demo && npm run analyze -- --category email-marketing --competitor MailerLite --provider deterministic && npm run pack -- --fixture examples/signals/mailerlite-free-tier.json --provider deterministic && npm run report -- --fixture examples/signals/mailerlite-free-tier.json --provider deterministic"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.22.3",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cliwant/switchsignal-oss.git"
+  },
+  "keywords": [
+    "competitive-intelligence",
+    "gtm",
+    "market-dislocation",
+    "local-first",
+    "ollama",
+    "openrouter"
+  ]
+}

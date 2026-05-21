@@ -1,0 +1,30 @@
+{
+  "id": "fixture-mailerlite-free-tier",
+  "categoryId": "email-marketing-free-tier",
+  "category": "Email marketing / newsletter tools",
+  "competitorName": "MailerLite",
+  "title": "MailerLite: Confirmed change",
+  "changeType": "free_tier_shrinkage",
+  "beforeValue": "Free plan allowed 1,000 total subscribers",
+  "afterValue": "Free plan allows 500 total subscribers starting 2025-09-23",
+  "affectedSegment": "Small newsletters, creators, local businesses, and agencies testing client lists between 500 and 1,000 subscribers.",
+  "whyItMatters": "Users who built early newsletter growth around the previous 1,000-subscriber free limit face a forced decision once they cross 500 subscribers.",
+  "recommendedAngle": "Keep the first 1,000 subscribers moving without hitting a free-plan sending lock.",
+  "evidence": [
+    {
+      "label": "MailerLite official free-plan update FAQ",
+      "url": "https://www.mailerlite.com/help/free-plan-update-faq",
+      "quote": "Official MailerLite help states the Free plan subscriber limit changes from 1,000 total subscribers to 500 starting September 23, 2025.",
+      "sourceStatus": "official_dated_change"
+    }
+  ],
+  "dislocationScore": 82,
+  "sourceBoundary": "One confirmed official dated free-tier reduction and one triangulated Mailchimp reduction. Do not claim a category-wide shrinkage index. Evidence source status: official_dated_change. Use only the named MailerLite evidence unless more sources are attached.",
+  "confidence": "high",
+  "cannotClaim": [
+    "Do not say all email marketing free tiers are shrinking.",
+    "Do not present Mailchimp's reported reduction as confirmed without dated official or archived evidence.",
+    "Do not imply current constraints are recent changes."
+  ],
+  "nextStep": "Archive the MailerLite official source before publishing."
+}
