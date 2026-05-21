@@ -1,5 +1,5 @@
 import type { CampaignPack, Signal } from "../core/types.js";
-import { buildDeterministicPack } from "../core/pack.js";
+import { buildDeterministicPack, normalizeCampaignPack } from "../core/pack.js";
 
 export type LlmProviderName = "deterministic" | "openrouter" | "openai-compatible" | "ollama";
 
@@ -19,25 +19,29 @@ export async function generatePack(signal: Signal, options: GenerateOptions): Pr
       : await generateWithOpenAiCompatible(signal, options.provider, options.model);
 
   if (!generated) return buildDeterministicPack(signal);
-  return {
-    ...generated,
-    generationSource:
-      options.provider === "openrouter" ? "openrouter" : "openai-compatible",
-  };
+  return normalizeCampaignPack(
+    signal,
+    generated,
+    options.provider === "openrouter" ? "openrouter" : "openai-compatible"
+  );
 }
 
 function promptFor(signal: Signal) {
   return [
     "Create a client-ready migration campaign pack as JSON only.",
     "Use only the supplied evidence. Do not invent dates, metrics, customer reaction, or churn.",
-    "Required JSON keys: title, positioningAngle, landingBrief, comparisonBrief, searchKeywords, communityResponse, leadEmail, migrationChecklist, faqObjections, actionPlan, clientMemo, sourceBoundary, confidence, cannotClaim, outcomeFeedbackPath.",
+    "Required JSON keys: title, positioningAngle, landingBrief, comparisonBrief, searchKeywords, communityResponse, leadEmail, migrationChecklist, faqObjections, actionPlan, clientMemo, proofTable, clientDecision, executionChecklist, qualityScore, sourceBoundary, confidence, cannotClaim, outcomeFeedbackPath.",
     "confidence must be { level, rationale } where level is high, medium, or low.",
+    "proofTable rows must be { claim, evidence, boundary, verificationStep }.",
+    "clientDecision must be { recommendedDecision, reasonToActNow, reasonToWait, owner, dueWindow }.",
+    "qualityScore must score specificity, evidenceQuality, actionability, businessRelevance, trustworthiness, repeatUsageValue from 1-5 and include average and verdict.",
+    "clientMemo must contain explicit sections for Evidence, Source boundary, Before/after, Affected segment, Business impact, Proof table, Client delivery decision, Delivery quality score, Execution checklist, Outcome feedback path, and Cannot claim.",
     "Signal:",
     JSON.stringify(signal, null, 2),
   ].join("\n\n");
 }
 
-async function generateWithOpenRouter(signal: Signal, model?: string): Promise<CampaignPack | null> {
+async function generateWithOpenRouter(signal: Signal, model?: string): Promise<Partial<CampaignPack> | null> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return null;
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
@@ -64,7 +68,7 @@ async function generateWithOpenAiCompatible(
   signal: Signal,
   provider: "openai-compatible" | "ollama",
   model?: string
-): Promise<CampaignPack | null> {
+): Promise<Partial<CampaignPack> | null> {
   const baseUrl =
     provider === "ollama"
       ? process.env.OLLAMA_BASE_URL ?? "http://localhost:11434/v1"
@@ -95,13 +99,13 @@ async function generateWithOpenAiCompatible(
   return parsePack(data.choices?.[0]?.message?.content);
 }
 
-function parsePack(content: string | undefined): CampaignPack | null {
+function parsePack(content: string | undefined): Partial<CampaignPack> | null {
   if (!content) return null;
   const first = content.indexOf("{");
   const last = content.lastIndexOf("}");
   if (first === -1 || last === -1 || last <= first) return null;
   try {
-    const value = JSON.parse(content.slice(first, last + 1)) as CampaignPack;
+    const value = JSON.parse(content.slice(first, last + 1)) as Partial<CampaignPack>;
     if (!value.title || !value.clientMemo || !Array.isArray(value.searchKeywords)) {
       return null;
     }

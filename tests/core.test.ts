@@ -32,7 +32,18 @@ async function run() {
   assert.equal(pack.generationSource, "deterministic");
   assert.ok(pack.clientMemo.includes("## Evidence"));
   assert.ok(pack.clientMemo.includes("## Source boundary"));
+  assert.ok(pack.clientMemo.includes("## Proof table"));
+  assert.ok(pack.clientMemo.includes("## Client delivery decision"));
+  assert.ok(pack.clientMemo.includes("## Delivery quality score"));
+  assert.ok(pack.clientMemo.includes("## Execution checklist"));
   assert.ok(pack.clientMemo.includes("## Outcome feedback path"));
+  assert.ok(pack.proofTable.length >= 4);
+  assert.ok(pack.proofTable.every((row) => row.claim && row.evidence && row.boundary && row.verificationStep));
+  assert.ok(pack.clientDecision.recommendedDecision.includes("campaign"));
+  assert.ok(pack.clientDecision.reasonToActNow.includes("MailerLite"));
+  assert.ok(pack.executionChecklist.length >= 5);
+  assert.ok(pack.qualityScore.average >= 4);
+  assert.ok(pack.qualityScore.verdict.includes("Client-ready"));
   assert.ok(pack.searchKeywords.some((keyword) => keyword.includes("MailerLite")));
   assert.ok(pack.migrationChecklist.length >= 5);
   assert.ok(pack.cannotClaim.includes("Do not say all email marketing free tiers are shrinking."));

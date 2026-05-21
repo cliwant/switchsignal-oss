@@ -86,12 +86,18 @@ Every generated signal or pack should preserve:
 - before/after
 - affected segment
 - business impact
+- proof table with claim, evidence, boundary, and verification step
+- client delivery decision with reason to act now and reason to wait
+- execution checklist that an agency can assign immediately
+- quality score for specificity, evidence quality, actionability, business relevance, trustworthiness, and repeat usage value
 - urgency or score
 - recommended next action
 - cannot-claim guardrails
 - outcome feedback path
 
 If a source is only current-state or third-party reported, the kit labels it as such and blocks unsupported dated-change claims.
+
+`npm run report` prints the client memo format used for local adoption checks. It is designed to be pasted into a client note after source archiving, not treated as a generic AI summary.
 
 ## Commercial Boundary
 

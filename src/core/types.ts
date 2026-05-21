@@ -83,6 +83,30 @@ export type CampaignPack = {
   faqObjections: string[];
   actionPlan: string[];
   clientMemo: string;
+  proofTable: Array<{
+    claim: string;
+    evidence: string;
+    boundary: string;
+    verificationStep: string;
+  }>;
+  clientDecision: {
+    recommendedDecision: string;
+    reasonToActNow: string;
+    reasonToWait: string;
+    owner: string;
+    dueWindow: string;
+  };
+  executionChecklist: string[];
+  qualityScore: {
+    specificity: number;
+    evidenceQuality: number;
+    actionability: number;
+    businessRelevance: number;
+    trustworthiness: number;
+    repeatUsageValue: number;
+    average: number;
+    verdict: string;
+  };
   sourceBoundary: string;
   confidence: {
     level: "high" | "medium" | "low";
